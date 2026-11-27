@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import './App.css'
+import ReportItem from './ReportItem.jsx'
 
 function Home() {
   return (
@@ -22,15 +23,6 @@ function BrowseItems() {
     <div>
       <h1>Browse Items</h1>
       <p>No items to display yet.</p>
-    </div>
-  )
-}
-
-function ReportItem() {
-  return (
-    <div>
-      <h1>Report an Item</h1>
-      <p>Reporting form coming soon.</p>
     </div>
   )
 }

@@ -37,3 +37,47 @@ main {
 .button:hover {
   background-color: #bba477;
 }
+
+/* Reporting Form */
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+}
+
+.report-form label {
+  font-weight: bold;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.report-form input,
+.report-form select,
+.report-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.report-form textarea {
+  resize: vertical;
+}
+
+.report-form button {
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.success {
+  color: green;
+}
