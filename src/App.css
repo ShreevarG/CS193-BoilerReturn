@@ -1,0 +1,39 @@
+nav {
+  background-color: black;
+  color: #cfb991;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav h2 {
+  margin: 0;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+}
+
+nav a:hover {
+  color: #cfb991;
+}
+
+main {
+  padding: 30px;
+}
+
+.button {
+  display: inline-block;
+  background-color: #cfb991;
+  color: black;
+  padding: 10px 15px;
+  margin: 10px 10px 0 0;
+  border-radius: 4px;
+}
+
+.button:hover {
+  background-color: #bba477;
+}

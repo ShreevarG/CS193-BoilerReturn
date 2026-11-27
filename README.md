@@ -1,44 +1,34 @@
-# CS193-BoilerReturn
-A lost-and-found platform for Purdue students.
+# BoilerReturn
 
-## Project Goal
-BoilerReturn aims to simplify the process of reporting and recovering lost belongings on Purdue's campus by providing students with a centralized platform to report, browse, and claim lost and found items!
+BoilerReturn is a lost-and-found platform designed for Purdue University students. It provides a centralized place to report lost or found belongings, browse existing listings, and reconnect items with their owners.
+
+## Problem Statement
+
+Students often rely on scattered communication channels, such as group chats, social media, or word of mouth, to report missing belongings or find their owners. BoilerReturn aims to make this process easier through a single, accessible platform.
 
 ## MVP Features
-- Report lost and found items with details
-- Browse active lost and found listings
-- View individual item listings and contact info
-- Store items in LocalStorage
-- Mark items as successfully recovered and update the website
 
-## Future plans for V2.0+
-- Purdue student email authentication
-- Email notiications for matching items
-- AI Verification for the rightful owner
-- Interactive campus map to show listings
+- Report lost or found items with details such as name, description, category, date, and location.
+- Browse active lost-and-found listings.
+- View individual item details and reporter contact information.
+- Mark items as successfully recovered.
+- Automatically hide recovered items from active listings.
 
 ## Tech Stack
-1. Programming Languages:
-- HTML
-- CSS
-- JavaScript
 
-2. Libraries, Packages & Tools:
-- React 
-- React Router
-- React Hook Form
-- Lucide React
-- Git & GitHub
-- Vite
-- npm
+- Languages: HTML, CSS, JavaScript (ES6+)
+- Frontend: React
+- Build Tool: Vite
+- Navigation: React Router
+- Form Handling: React Hook Form
+- Icons: Lucide React
+- Storage: Browser LocalStorage
+- Version Control: Git and GitHub
 
-3. Data Storage:
-- LocalStorage (JSON format)
+## Development Plan
 
-4. External Data Sources:
-- None for the MVP
-- User-submitted item listings and predefined campus locations
+The project is being developed in milestones, beginning with the React environment and homepage, followed by reporting forms, item listings, LocalStorage persistence, and recovery functionality. Testing and documentation will complete the MVP.
 
-5. Development Environment:
-- VS Code
-- GitHub
+## Future Improvements
+
+Potential future additions are Purdue authentication, email notifications, and an interactive campus map.
