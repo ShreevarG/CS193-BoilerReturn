@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import './App.css'
 import ReportItem from './ReportItem.jsx'
+import { useState } from 'react'
+import BrowseItems from './BrowseItems.jsx'
+import ItemDetails from './ItemDetails.jsx'
 
 function Home() {
   return (
@@ -18,16 +21,17 @@ function Home() {
   )
 }
 
-function BrowseItems() {
-  return (
-    <div>
-      <h1>Browse Items</h1>
-      <p>No items to display yet.</p>
-    </div>
-  )
-}
-
 function App() {
+  const [items, setItems] = useState([])
+
+  function addItem(data) {
+    const newItem = {
+      ...data,
+      id: crypto.randomUUID()
+    }
+
+    setItems(previous => [...previous, newItem])
+  }
   return (
     <BrowserRouter>
       <nav>
@@ -43,8 +47,9 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/items" element={<BrowseItems />} />
-          <Route path="/report" element={<ReportItem />} />
+          <Route path="/items" element={<BrowseItems items={items} />} />
+          <Route path="/report" element={<ReportItem addItem={addItem} />} />
+          <Route path="/items/:id" element={<ItemDetails items={items} />} />
         </Routes>
       </main>
     </BrowserRouter>

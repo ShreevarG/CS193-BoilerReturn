@@ -81,3 +81,15 @@ main {
 .success {
   color: green;
 }
+
+.item-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 15px;
+  max-width: 500px;
+  border-radius: 4px;
+}
+
+.item-card h2 {
+  margin-top: 0;
+}

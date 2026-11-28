@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { useState } from 'react'
 
-function ReportItem() {
+function ReportItem({ addItem }) {
   const [submitted, setSubmitted] = useState(false)
 
   const {
@@ -12,7 +12,7 @@ function ReportItem() {
   } = useForm()
 
   function onSubmit(data) {
-    console.log(data)
+    addItem(data)
     setSubmitted(true)
     reset()
   }
