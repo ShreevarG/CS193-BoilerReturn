@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom'
 
 function BrowseItems({ items }) {
+  const activeItems = items.filter(item => !item.recovered)
+
   return (
     <div>
       <h1>Browse Items</h1>
 
-      {items.length === 0 && (
-        <p>No items to display.</p>
+      {activeItems.length === 0 && (
+        <p>No active items to display.</p>
       )}
 
-      {items.map(item => (
+      {activeItems.map(item => (
         <div className="item-card" key={item.id}>
           <h2>{item.name}</h2>
           <p>Type: {item.type}</p>

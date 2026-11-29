@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import './App.css'
 import ReportItem from './ReportItem.jsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import BrowseItems from './BrowseItems.jsx'
 import ItemDetails from './ItemDetails.jsx'
 
@@ -22,16 +22,35 @@ function Home() {
 }
 
 function App() {
-  const [items, setItems] = useState([])
+  const [items, setItems] = useState(() => {
+    const savedItems = localStorage.getItem('items')
+    return savedItems ? JSON.parse(savedItems) : []
+  })
+
+  useEffect(() => {
+    localStorage.setItem('items', JSON.stringify(items))
+  }, [items])
 
   function addItem(data) {
     const newItem = {
       ...data,
-      id: crypto.randomUUID()
+      id: crypto.randomUUID(),
+      recovered: false
     }
 
     setItems(previous => [...previous, newItem])
   }
+
+  function recoverItem(id) {
+    setItems(previous =>
+      previous.map(item =>
+        item.id === id
+          ? { ...item, recovered: true }
+          : item
+      )
+    )
+  }
+
   return (
     <BrowserRouter>
       <nav>
@@ -49,7 +68,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/items" element={<BrowseItems items={items} />} />
           <Route path="/report" element={<ReportItem addItem={addItem} />} />
-          <Route path="/items/:id" element={<ItemDetails items={items} />} />
+          <Route path="/items/:id" element={<ItemDetails items={items} recoverItem={recoverItem} />}
+          />
         </Routes>
       </main>
     </BrowserRouter>

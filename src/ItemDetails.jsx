@@ -1,11 +1,17 @@
 import { useParams, Link } from 'react-router-dom'
 
-function ItemDetails({ items }) {
+function ItemDetails({ items, recoverItem }) {
   const { id } = useParams()
   const item = items.find(item => item.id === id)
 
   if (!item) {
     return <p>Item not found.</p>
+  }
+
+  function handleRecovery() {
+    if (window.confirm('Mark this item as recovered?')) {
+      recoverItem(id)
+    }
   }
 
   return (
@@ -22,6 +28,14 @@ function ItemDetails({ items }) {
           {item.email}
         </a>
       </p>
+
+      <p>Status: {item.recovered ? 'Recovered' : 'Active'}</p>
+
+      {!item.recovered && (
+        <button className="button" onClick={handleRecovery}>
+          Mark as Recovered
+        </button>
+      )}
 
       <Link to="/items" className="button">
         Back to Listings
