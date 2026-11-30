@@ -126,7 +126,7 @@ BoilerReturn uses LocalStorage rather than a centralized database. Reports are t
 
 ## Demo
 
-[Watch the video walkthrough](.....)
+https://www.loom.com/share/5b88649ef8e6450098eaf0c35595036b
 
 ## Project Documentation
 
