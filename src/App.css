@@ -38,7 +38,7 @@ main {
   background-color: #bba477;
 }
 
-/* Reporting Form */
+/* limit the form width to keep input fields readable on larger screens */
 
 .report-form {
   display: flex;
@@ -117,7 +117,7 @@ p {
   font-size: 15px;
   cursor: pointer;
 }
-
+/* provide a visible focus indicator to improve keyboard navigation */
 .report-form input:focus,
 .report-form select:focus,
 .report-form textarea:focus {

@@ -22,11 +22,12 @@ function Home() {
 }
 
 function App() {
+  //to load saved items during initialization so existing reports survive when user refreshes page
   const [items, setItems] = useState(() => {
     const savedItems = localStorage.getItem('items')
     return savedItems ? JSON.parse(savedItems) : []
   })
-
+  //keep LocalStorage synchronized with state
   useEffect(() => {
     localStorage.setItem('items', JSON.stringify(items))
   }, [items])
@@ -34,7 +35,7 @@ function App() {
   function addItem(data) {
     const newItem = {
       ...data,
-      id: crypto.randomUUID(),
+      id: crypto.randomUUID(), //use unique IDs because multiple reports may have the same item name
       recovered: false
     }
 
@@ -42,6 +43,7 @@ function App() {
   }
 
   function recoverItem(id) {
+    //preserve the original report instead of permanently deleting recovered items
     setItems(previous =>
       previous.map(item =>
         item.id === id

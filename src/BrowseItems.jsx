@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 function BrowseItems({ items }) {
+  //filter out recovered items so users only see unresolved reports
   const activeItems = items.filter(item => !item.recovered)
 
   return (

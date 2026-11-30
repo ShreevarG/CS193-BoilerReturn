@@ -40,6 +40,7 @@ function ReportItem({ addItem }) {
           placeholder="e.g. AirPods"
           {...register('name', {
             required: 'Item name is required',
+            //trim whitespace to prevent blank spaces from passing validation
             validate: value =>
               value.trim().length >= 2 ||
               'Enter a valid item name'
@@ -68,6 +69,7 @@ function ReportItem({ addItem }) {
           rows={4}
           {...register('description', {
             required: 'Description is required',
+            //require a minimum description length to help users identify belongings
             validate: value =>
               value.trim().length >= 10 ||
               'Enter at least 10 characters'
@@ -92,6 +94,7 @@ function ReportItem({ addItem }) {
           type="date"
           {...register('date', {
             required: 'Date is required',
+            //reject future dates because reports describe events that have already occurred
             validate: value =>
               value <= new Date().toLocaleDateString('en-CA') ||
               'Date cannot be in the future'

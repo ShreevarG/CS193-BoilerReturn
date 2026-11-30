@@ -3,12 +3,13 @@ import { useParams, Link } from 'react-router-dom'
 function ItemDetails({ items, recoverItem }) {
   const { id } = useParams()
   const item = items.find(item => item.id === id)
-
+  //handle invalid or outdated item URLs without crashing the application
   if (!item) {
     return <p>Item not found.</p>
   }
 
   function handleRecovery() {
+    //require confirmation to prevent users from accidentally marking items as recovered
     if (window.confirm('Mark this item as recovered?')) {
       recoverItem(id)
     }
