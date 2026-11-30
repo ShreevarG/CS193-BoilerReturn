@@ -8,9 +8,9 @@ import ItemDetails from './ItemDetails.jsx'
 function Home() {
   return (
     <div>
-      <h1>Welcome to BoilerReturn</h1>
+      <h1>Welcome to BoilerReturn!</h1>
       <p>
-        A lost-and-found platform for Purdue students.
+        BoilerReturn is a lost-and-found platform for Purdue students.
         Report lost or found belongings and help return
         items to their owners.
       </p>
