@@ -41,7 +41,7 @@ React Router handles navigation between pages, while React state manages item re
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/gupt1658/CS193-BoilerReturn.git
+   git clone https://github.com/ShreevarG/CS193-BoilerReturn.git
    ```
 
 2. Navigate to the project directory:
